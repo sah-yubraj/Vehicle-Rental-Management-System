@@ -2,10 +2,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.coursework</groupId>
-    <artifactId>Java_Coursework</artifactId>
+    <artifactId>Advance_Programming_Coursework</artifactId>
     <packaging>war</packaging>
     <version>1.0-SNAPSHOT</version>
-    <name>Java_Coursework Maven Webapp</name>
+    <name>Advance_Programming_Coursework</name>
     <url>http://maven.apache.org</url>
     <dependencies>
         <dependency>
@@ -43,6 +43,6 @@
         </dependency>
     </dependencies>
     <build>
-        <finalName>Java_Coursework</finalName>
+        <finalName>Advance_Programming_Coursework</finalName>
     </build>
 </project>
