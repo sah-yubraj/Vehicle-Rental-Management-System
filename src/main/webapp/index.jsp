@@ -1,34 +1,8 @@
-<%--
-    Page Directive
-    - Specifies Java as the scripting language.
-    - Sets the response content type to HTML.
-    - Uses UTF-8 encoding to correctly display special characters.
---%>
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
-<%--
-    JSTL Core Tag Library
-    - Enables core JSTL tags such as:
-      <c:if>, <c:forEach>, <c:choose>, <c:set>, etc.
-    - Used to perform conditional statements, loops,
-      and variable manipulation without Java scriptlets.
---%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-
-<%--
-    JSTL Formatting Tag Library
-    - Provides tags for formatting dates, numbers,
-      currencies, and supporting internationalization (i18n).
---%>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-
-<%--
-    Enable Expression Language (EL)
-    - Allows the use of ${...} expressions to access
-      attributes from request, session, application, and model objects.
---%>
 <%@ page isELIgnored="false" %>
-
+<%-- Home page (index) --%>
 <!doctype html>
 <html lang="en">
 
@@ -38,6 +12,7 @@
   <title>RentAll - Car Rental</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/CSS/Index.CSS">
 </head>
+
 <body>
   <%-- Navigation bar --%>
   <section>
@@ -46,28 +21,28 @@
         <%-- Logo --%>
         <div class="nav_header">
           <div class="nav_logo">
-            <a href="#" class="logo"><span>RentAll</span></a>
+            <a href="${pageContext.request.contextPath}/" class="logo"><span>RentAll</span></a>
           </div>
         </div>
 
         <%-- Navigation links --%>
         <ul class="nav_links" id="nav-links">
-          <li><a href="#">Rental Deals</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="${pageContext.request.contextPath}/rentalDeals">Rental Deals</a></li>
+          <li><a href="${pageContext.request.contextPath}/about">About</a></li>
+          <li><a href="${pageContext.request.contextPath}/contact">Contact Us</a></li>
 
           <%-- Mobile auth buttons --%>
           <li class="mobile_auth">
-            <a href="#" class="button ">Login</a>
-            <a href="#" class="button">Register</a>
+            <a href="${pageContext.request.contextPath}/login" class="button ">Login</a>
+            <a href="${pageContext.request.contextPath}/register" class="button">Register</a>
           </li>
         </ul>
 
         <%-- Desktop auth buttons --%>
         <div class="nav_actions">
           <div class="nav_buttons">
-            <a href="#" class="button button_outline">Login</a>
-            <a href="#" class="button">Register</a>
+            <a href="${pageContext.request.contextPath}/login" class="button button_outline">Login</a>
+            <a href="${pageContext.request.contextPath}/register" class="button">Register</a>
           </div>
         </div>
       </nav>
@@ -87,76 +62,80 @@
             road with confidence. Quick, easy, and reliable — rent your ride today!
           </p>
         </div>
-
+      </div>
     </header>
 
     <%-- Quick search form --%>
-<section class="header_form">
-    <form action="#" method="GET">
-
-        <!-- Vehicle Type -->
+    <section class="header_form">
+      <form action="${pageContext.request.contextPath}/rentalDeals" method="GET">
+        <%-- Vehicle type filter --%>
         <div class="input_group">
-            <label for="type">
-                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="1" y="3" width="15" height="13"></rect>
-                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
-                </svg>
-                Vehicle Type
-            </label>
-
+          <label for="type">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            Vehicle Type
+          </label>
+          <div class="input_icon">
             <select id="type" name="type">
-                <option value="All">All Types</option>
-                <option value="SUV">SUV</option>
-                <option value="Sedan">Sedan</option>
-                <option value="Hatchback">Hatchback</option>
+              <option value="All">All Types</option>
+              <option value="SUV">SUV</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Hatchback">Hatchback</option>
             </select>
+            <span class="input_arrow">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
         </div>
 
-        <!-- Pick-up Date -->
-        <div class="input_group">
-            <label for="startDate">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path opacity="0.5"
-                        d="M7.25 6.258V6.5C7.25 6.91 7.59 7.25 8 7.25H16C16.41 7.25 16.75 6.91 16.75 6.5V6.258H7.25Z"
-                        fill="black" />
-                    <path
-                        d="M8.5 14A1.25 1.25 0 1 0 8.5 11.5A1.25 1.25 0 0 0 8.5 14ZM12 14A1.25 1.25 0 1 0 12 11.5A1.25 1.25 0 0 0 12 14ZM15.5 14A1.25 1.25 0 1 0 15.5 11.5A1.25 1.25 0 0 0 15.5 14Z"
-                        fill="black" />
-                </svg>
-                Pick-up Date
-            </label>
-
+        <%-- Pickup date input --%>
+        <div class="input_group date-group">
+          <label for="startDate">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path opacity="0.5" fill-rule="evenodd" clip-rule="evenodd"
+                d="M7.25 6.258V6.5C7.25 6.69891 7.32902 6.88968 7.46967 7.03033C7.61032 7.17098 7.80109 7.25 8 7.25C8.19891 7.25 8.38968 7.17098 8.53033 7.03033C8.67098 6.88968 8.75 6.69891 8.75 6.5V6.25H15.25V6.5C15.25 6.69891 15.329 6.88968 15.4697 7.03033C15.6103 7.17098 15.8011 7.25 16 7.25C16.1989 7.25 16.3897 7.17098 16.5303 7.03033C16.671 6.88968 16.75 6.69891 16.75 6.5V6.258C16.8607 6.262 16.9613 6.26767 17.052 6.275C17.34 6.298 17.477 6.34 17.567 6.386C17.803 6.506 17.994 6.697 18.114 6.933C18.16 7.023 18.202 7.16 18.225 7.447C18.249 7.743 18.25 8.127 18.25 8.7V9.25H5.75V8.7C5.75 8.128 5.75 7.743 5.775 7.447C5.798 7.16 5.84 7.023 5.886 6.933C6.00591 6.69741 6.19741 6.50591 6.433 6.386C6.523 6.34 6.66 6.298 6.947 6.275C7.04784 6.26678 7.14887 6.26111 7.25 6.258ZM10.5 7C10.3011 7 10.1103 7.07902 9.96967 7.21967C9.82902 7.36032 9.75 7.55109 9.75 7.75C9.75 7.94891 9.82902 8.13968 9.96967 8.28033C10.1103 8.42098 10.3011 8.5 10.5 8.5H13.5C13.6989 8.5 13.8897 8.42098 14.0303 8.28033C14.171 8.13968 14.25 7.94891 14.25 7.75C14.25 7.55109 14.171 7.36032 14.0303 7.21967C13.8897 7.07902 13.6989 7 13.5 7H10.5Z"
+                fill="black" />
+              <path
+                d="M8.5 14C8.83152 14 9.14946 13.8683 9.38388 13.6339C9.6183 13.3995 9.75 13.0815 9.75 12.75C9.75 12.4185 9.6183 12.1005 9.38388 11.8661C9.14946 11.6317 8.83152 11.5 8.5 11.5C8.16848 11.5 7.85054 11.6317 7.61612 11.8661C7.3817 12.1005 7.25 12.4185 7.25 12.75C7.25 13.0815 7.3817 13.3995 7.61612 13.6339C7.85054 13.8683 8.16848 14 8.5 14ZM8.5 17.5C8.83152 17.5 9.14946 17.3683 9.38388 17.1339C9.6183 16.8995 9.75 16.5815 9.75 16.25C9.75 15.9185 9.6183 15.6005 9.38388 15.3661C9.14946 15.1317 8.83152 15 8.5 15C8.16848 15 7.85054 15.1317 7.61612 15.3661C7.3817 15.6005 7.25 15.9185 7.25 16.25C7.25 16.5815 7.3817 16.8995 7.61612 17.1339C7.85054 17.3683 8.16848 17.5 8.5 17.5ZM13.25 12.75C13.25 13.0815 13.1183 13.3995 12.8839 13.6339C12.6495 13.8683 12.3315 14 12 14C11.6685 14 11.3505 13.8683 11.1161 13.6339C10.8817 13.3995 10.75 13.0815 10.75 12.75C10.75 12.4185 10.8817 12.1005 11.1161 11.8661C11.3505 11.6317 11.6685 11.5 12 11.5C12.3315 11.5 12.6495 11.6317 12.8839 11.8661C13.1183 12.1005 13.25 12.4185 13.25 12.75ZM12 17.5C12.3315 17.5 12.6495 17.3683 12.8839 17.1339C13.1183 16.8995 13.25 16.5815 13.25 16.25C13.25 15.9185 13.1183 15.6005 12.8839 15.3661C12.6495 15.1317 12.3315 15 12 15C11.6685 15 11.3505 15.1317 11.1161 15.3661C10.8817 15.6005 10.75 15.9185 10.75 16.25C10.75 16.5815 10.8817 16.8995 11.1161 17.1339C11.3505 17.3683 11.6685 17.5 12 17.5ZM16.75 12.75C16.75 13.0815 16.6183 13.3995 16.3839 13.6339C16.1495 13.8683 15.8315 14 15.5 14C15.1685 14 14.8505 13.8683 14.6161 13.6339C14.3817 13.3995 14.25 13.0815 14.25 12.75C14.25 12.4185 14.3817 12.1005 14.6161 11.8661C14.8505 11.6317 15.1685 11.5 15.5 11.5C15.8315 11.5 16.1495 11.6317 16.3839 11.8661C16.6183 12.1005 16.75 12.4185 16.75 12.75Z"
+                fill="black" />
+            </svg>
+            Pick up date
+          </label>
+          <div class="input_icon">
             <input type="date" id="startDate" name="startDate">
+          </div>
         </div>
 
-        <!-- Return Date -->
-        <div class="input_group">
-            <label for="endDate">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path opacity="0.5"
-                        d="M7.25 6.258V6.5C7.25 6.91 7.59 7.25 8 7.25H16C16.41 7.25 16.75 6.91 16.75 6.5V6.258H7.25Z"
-                        fill="black" />
-                    <path
-                        d="M8.5 14A1.25 1.25 0 1 0 8.5 11.5A1.25 1.25 0 0 0 8.5 14ZM12 14A1.25 1.25 0 1 0 12 11.5A1.25 1.25 0 0 0 12 14ZM15.5 14A1.25 1.25 0 1 0 15.5 11.5A1.25 1.25 0 0 0 15.5 14Z"
-                        fill="black" />
-                </svg>
-                Return Date
-            </label>
-
+        <%-- Return date input --%>
+        <div class="input_group date-group">
+          <label for="endDate">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path opacity="0.5" fill-rule="evenodd" clip-rule="evenodd"
+                d="M7.25 6.258V6.5C7.25 6.69891 7.32902 6.88968 7.46967 7.03033C7.61032 7.17098 7.80109 7.25 8 7.25C8.19891 7.25 8.38968 7.17098 8.53033 7.03033C8.67098 6.88968 8.75 6.69891 8.75 6.5V6.25H15.25V6.5C15.25 6.69891 15.329 6.88968 15.4697 7.03033C15.6103 7.17098 15.8011 7.25 16 7.25C16.1989 7.25 16.3897 7.17098 16.5303 7.03033C16.671 6.88968 16.75 6.69891 16.75 6.5V6.258C16.8607 6.262 16.9613 6.26767 17.052 6.275C17.34 6.298 17.477 6.34 17.567 6.386C17.803 6.506 17.994 6.697 18.114 6.933C18.16 7.023 18.202 7.16 18.225 7.447C18.249 7.743 18.25 8.127 18.25 8.7V9.25H5.75V8.7C5.75 8.128 5.75 7.743 5.775 7.447C5.798 7.16 5.84 7.023 5.886 6.933C6.00591 6.69741 6.19741 6.50591 6.433 6.386C6.523 6.34 6.66 6.298 6.947 6.275C7.04784 6.26678 7.14887 6.26111 7.25 6.258ZM10.5 7C10.3011 7 10.1103 7.07902 9.96967 7.21967C9.82902 7.36032 9.75 7.55109 9.75 7.75C9.75 7.94891 9.82902 8.13968 9.96967 8.28033C10.1103 8.42098 10.3011 8.5 10.5 8.5H13.5C13.6989 8.5 13.8897 8.42098 14.0303 8.28033C14.171 8.13968 14.25 7.94891 14.25 7.75C14.25 7.55109 14.171 7.36032 14.0303 7.21967C13.8897 7.07902 13.6989 7 13.5 7H10.5Z"
+                fill="black" />
+              <path
+                d="M8.5 14C8.83152 14 9.14946 13.8683 9.38388 13.6339C9.6183 13.3995 9.75 13.0815 9.75 12.75C9.75 12.4185 9.6183 12.1005 9.38388 11.8661C9.14946 11.6317 8.83152 11.5 8.5 11.5C8.16848 11.5 7.85054 11.6317 7.61612 11.8661C7.3817 12.1005 7.25 12.4185 7.25 12.75C7.25 13.0815 7.3817 13.3995 7.61612 13.6339C7.85054 13.8683 8.16848 14 8.5 14ZM8.5 17.5C8.83152 17.5 9.14946 17.3683 9.38388 17.1339C9.6183 16.8995 9.75 16.5815 9.75 16.25C9.75 15.9185 9.6183 15.6005 9.38388 15.3661C9.14946 15.1317 8.83152 15 8.5 15C8.16848 15 7.85054 15.1317 7.61612 15.3661C7.3817 15.6005 7.25 15.9185 7.25 16.25C7.25 16.5815 7.3817 16.8995 7.61612 17.1339C7.85054 17.3683 8.16848 17.5 8.5 17.5ZM13.25 12.75C13.25 13.0815 13.1183 13.3995 12.8839 13.6339C12.6495 13.8683 12.3315 14 12 14C11.6685 14 11.3505 13.8683 11.1161 13.6339C10.8817 13.3995 10.75 13.0815 10.75 12.75C10.75 12.4185 10.8817 12.1005 11.1161 11.8661C11.3505 11.6317 11.6685 11.5 12 11.5C12.3315 11.5 12.6495 11.6317 12.8839 11.8661C13.1183 12.1005 13.25 12.4185 13.25 12.75ZM12 17.5C12.3315 17.5 12.6495 17.3683 12.8839 17.1339C13.1183 16.8995 13.25 16.5815 13.25 16.25C13.25 15.9185 13.1183 15.6005 12.8839 15.3661C12.6495 15.1317 12.3315 15 12 15C11.6685 15 11.3505 15.1317 11.1161 15.3661C10.8817 15.6005 10.75 15.9185 10.75 16.25C10.75 16.5815 10.8817 16.8995 11.1161 17.1339C11.3505 17.3683 11.6685 17.5 12 17.5ZM16.75 12.75C16.75 13.0815 16.6183 13.3995 16.3839 13.6339C16.1495 13.8683 15.8315 14 15.5 14C15.1685 14 14.8505 13.8683 14.6161 13.6339C14.3817 13.3995 14.25 13.0815 14.25 12.75C14.25 12.4185 14.3817 12.1005 14.6161 11.8661C14.8505 11.6317 15.1685 11.5 15.5 11.5C15.8315 11.5 16.1495 11.6317 16.3839 11.8661C16.6183 12.1005 16.75 12.4185 16.75 12.75Z"
+                fill="black" />
+            </svg>
+            Return date
+          </label>
+          <div class="input_icon">
             <input type="date" id="endDate" name="endDate">
+          </div>
         </div>
 
-        <button type="submit" class="button button_search">
-            Search
-        </button>
-
-    </form>
-</section>
+        <%-- Search button --%>
+        <button type="submit" class="button button_search">Search</button>
+      </form>
+    </section>
 
     <%-- How it works section --%>
     <section class="section_container about_container" id="about">
@@ -216,7 +195,7 @@
         <div class="deal_panel">
           <%-- Deal image --%>
           <div class="deal_image">
-            <img src="#" alt="Audi A6 Sedan" />
+            <img src="${pageContext.request.contextPath}/Assets/audi 6.jpg" alt="Audi A6 Sedan" />
           </div>
           <%-- Deal info --%>
           <div class="deal_info">
@@ -278,8 +257,8 @@
             </div>
             <%-- Price and booking button --%>
             <div class="deal_price_row">
-              <div class="deal_price">NPR 3,500 <small>/ day</small></div>
-              <a href="#"
+              <div class="deal_price">NPR 4,500 <small>/ day</small></div>
+              <a href="${pageContext.request.contextPath}/viewVehicleDetails?id=${v.vehicle_id}"
                 class="button">Book Now</a>
             </div>
           </div>
@@ -289,7 +268,7 @@
         <section class="choose_container" id="choose">
           <%-- Choose image --%>
           <div class="choose_image">
-            <img src="#"
+            <img src="${pageContext.request.contextPath}/Assets/why choosed us.jpeg"
               alt="Happy customer with car" />
           </div>
           <%-- Choose content --%>
@@ -376,218 +355,142 @@
             </div>
           </div>
         </section>
-<section class="subscribe_container" id="subscribe">
 
-    <div class="subscribe_image">
-        <img src="${pageContext.request.contextPath}/Assets/ford-raptor-r-concept-1.jpg"
-             alt="Newsletter car">
-    </div>
-
-    <div class="subscribe_content">
-
-        <h2 class="section_header">
-            Subscribe for the latest car rental updates
-        </h2>
-
-        <p class="section_description">
-            Stay updated with our latest car rental deals, exclusive offers,
-            and travel tips delivered directly to your inbox.
-        </p>
-
-        <form class="subscribe_form">
-
-            <input
-                type="email"
-                placeholder="Enter your email address"
-                required>
-
-            <button type="submit" class="button">
-                Subscribe
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-<section class="section_container client_container" id="client">
-    <h2 class="section_header">What People Say About Us</h2>
-
-    <p class="section_description">
-        Discover why our customers love renting with us!
-    </p>
-
-    <div class="client_grid">
-
-        <!-- Testimonial 1 -->
-        <div class="client_card">
-            <h4>John Smith</h4>
-            <p class="client_location">Kathmandu, Nepal</p>
-
-            <p>
-                Renting a car was quick and hassle-free. The vehicle was clean,
-                comfortable, and perfect for our family trip. I highly recommend
-                this service!
+        <%-- Newsletter subscription section --%>
+        <section class="subscribe_container" id="subscribe">
+          <%-- Subscribe image --%>
+          <div class="subscribe_image">
+            <img src="Assets/ford-raptor-r-concept-1.jpg" alt="Newsletter car" />
+          </div>
+          <%-- Subscribe content --%>
+          <div class="subscribe_content">
+            <h2 class="section_header">Subscribe for the latest car rental updates</h2>
+            <p class="section_description">
+              Stay in the know! Subscribe to receive the latest car rental deals,
+              exclusive offers, and updates right to your inbox.
             </p>
 
-            <div class="rating">
-                <svg class="star" viewBox="0 0 24 24">
-                    <path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                </svg>
-                <svg class="star" viewBox="0 0 24 24">
-                    <path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                </svg>
-                <svg class="star" viewBox="0 0 24 24">
-                    <path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                </svg>
-                <svg class="star" viewBox="0 0 24 24">
-                    <path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                </svg>
-                <svg class="star" viewBox="0 0 24 24">
-                    <path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                </svg>
+            <%-- Subscription status messages --%>
+            <c:choose>
+              <c:when test="${param.subscribeStatus == 'success'}">
+                <p class="subscribe_flash subscribe_flash--success">
+                  You have been subscribed successfully. Welcome aboard!
+                </p>
+              </c:when>
+              <c:when test="${param.subscribeStatus == 'unsubscribed'}">
+                <p class="subscribe_flash subscribe_flash--warning">
+                  You have been unsubscribed. You can re-subscribe any time below.
+                </p>
+              </c:when>
+              <c:when test="${param.subscribeStatus == 'duplicate'}">
+                <p class="subscribe_flash subscribe_flash--warning">
+                  That email is already subscribed. Want to unsubscribe? Enter your email and click
+                  &ldquo;Inactive&rdquo;.
+                </p>
+              </c:when>
+              <c:when test="${param.subscribeStatus == 'error'}">
+                <p class="subscribe_flash subscribe_flash--error">
+                  Something went wrong. Please try again shortly.
+                </p>
+              </c:when>
+            </c:choose>
+
+            <%-- Subscribe or unsubscribe form --%>
+            <c:choose>
+              <c:when test="${param.subscribeStatus == 'duplicate'}">
+                <%-- Show both subscribe and unsubscribe buttons for duplicate emails --%>
+                <div class="subscribe_form" style="gap:0.5rem; flex-wrap:wrap;">
+                  <form action="${pageContext.request.contextPath}/subscribe" method="post"
+                    style="display:contents;">
+                    <input type="hidden" name="action" value="subscribe" />
+                    <input type="email" name="email" value="${param.email}"
+                      placeholder="Enter your email address" required />
+                    <button type="submit" class="button">Subscribe</button>
+                  </form>
+                  <form action="${pageContext.request.contextPath}/subscribe" method="post"
+                    style="display:contents;">
+                    <input type="hidden" name="action" value="unsubscribe" />
+                    <input type="hidden" name="email" value="${param.email}" />
+                    <button type="submit" class="button"
+                      style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5;">
+                      Inactive (Unsubscribe)
+                    </button>
+                  </form>
+                </div>
+              </c:when>
+              <c:otherwise>
+                <%-- Show subscribe form --%>
+                <form action="${pageContext.request.contextPath}/subscribe" method="post"
+                  class="subscribe_form">
+                  <input type="hidden" name="action" value="subscribe" />
+                  <input type="email" name="email" placeholder="Enter your email address" required />
+                  <button type="submit" class="button">Subscribe</button>
+                </form>
+              </c:otherwise>
+            </c:choose>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <%-- Customer reviews section --%>
+    <section class="section_container client_container" id="client">
+      <h2 class="section_header">What people say about us</h2>
+      <p class="section_description">Discover why our customers love renting with us!</p>
+      <%-- Reviews grid --%>
+      <div class="client_grid">
+        <c:choose>
+          <c:when test="${not empty recentReviews}">
+            <c:forEach var="review" items="${recentReviews}">
+              <%-- Individual review card --%>
+              <div class="client_card">
+                <%-- Reviewer details --%>
+                <div class="client_details">
+                  <%-- Profile image or fallback --%>
+                  <c:choose>
+                    <c:when test="${not empty review.customerImage}">
+                      <img src="${pageContext.request.contextPath}/Assets/Profiles/${review.customerImage}"
+                        alt="${review.customerName}" class="client_avatar" />
+                    </c:when>
+                    <c:otherwise>
+                      <img src="${pageContext.request.contextPath}/Assets/images.jpeg"
+                        alt="${review.customerName}" class="client_avatar" />
+                    </c:otherwise>
+                  </c:choose>
+                  <%-- Reviewer name --%>
+                  <div>
+                    <h4>
+                      <c:out value="${review.customerName}" />
+                    </h4>
+                  </div>
+                </div>
+                <%-- Review text --%>
+                <p>
+                  <c:out value="${review.reviewDescription}" />
+                </p>
+                <%-- Review date --%>
+                <small style="color: #64748b; display: block; margin-top: 10px; font-size: 12px;">
+                  Posted on:
+                  <fmt:formatDate value="${review.reviewDate}" pattern="MMM dd, yyyy" />
+                </small>
+              </div>
+            </c:forEach>
+          </c:when>
+          <%-- No reviews placeholder --%>
+          <c:otherwise>
+            <div
+              style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #f8fafc; border-radius: 12px;">
+              <p style="color: #64748b; font-size: 16px;">No reviews yet. Be the first to rent and leave a
+                review!</p>
             </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="client_card">
-            <h4>Emily Johnson</h4>
-            <p class="client_location">Pokhara, Nepal</p>
-
-            <p>
-                Great customer support and affordable prices. Booking was easy,
-                and the car was in excellent condition. Definitely using this
-                service again.
-            </p>
-
-            <div class="rating">
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="client_card">
-            <h4>Michael Brown</h4>
-            <p class="client_location">Chitwan, Nepal</p>
-
-            <p>
-                Excellent experience from start to finish. The booking process
-                was smooth, the staff was friendly, and the car exceeded my
-                expectations.
-            </p>
-
-            <div class="rating">
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-                <svg class="star" viewBox="0 0 24 24"><path fill="#fbbf24" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-  <%-- Footer  --%>
-<footer class="footer">
-    <%-- Footer container with multiple columns --%>
-    <div class="section_container footer_container">
-      <%-- Brand and social links column --%>
-      <div class="footer_col">
-        <%-- Footer logo --%>
-        <div class="footer_logo">
-          <a href="#" class="logo">
-            <img src="https://placehold.co/60x60/ffffff/0f172a?text=R" alt="RentAll logo" />
-            <span>RentAll</span>
-          </a>
-        </div>
-        <p>We're here to provide you with the best vehicles and a seamless rental experience.</p>
-        <%-- Social media icons --%>
-        <div class="footer_socials">
-          <%-- Facebook link --%>
-          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"
-              fill="currentColor">
-              <path
-                d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09712 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z">
-              </path>
-            </svg></a>
-          <%-- Instagram link --%>
-          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"
-              fill="currentColor">
-              <path
-                d="M12 8.2688C9.93888 8.2688 8.2688 9.93888 8.2688 12C8.2688 14.0611 9.93888 15.7312 12 15.7312C14.0611 15.7312 15.7312 14.0611 15.7312 12C15.7312 9.93888 14.0611 8.2688 12 8.2688ZM6.2688 12C6.2688 8.83546 8.83546 6.2688 12 6.2688C15.1645 6.2688 17.7312 8.83546 17.7312 12C17.7312 15.1645 15.1645 17.7312 12 17.7312C8.83546 17.7312 6.2688 15.1645 6.2688 12ZM17.4734 5.1664C17.4734 5.92612 16.8575 6.54199 16.0978 6.54199C15.338 6.54199 14.7222 5.92612 14.7222 5.1664C14.7222 4.40669 15.338 3.79081 16.0978 3.79081C16.8575 3.79081 17.4734 4.40669 17.4734 5.1664ZM21.931 12C21.931 15.0116 21.6888 17.4103 20.3013 18.7978C18.9138 20.1852 16.5151 20.4275 13.5035 20.4275H10.4965C7.48491 20.4275 5.08616 20.1852 3.69871 18.7978C2.31126 17.4103 2.06897 15.0116 2.06897 12V8.99298C2.06897 5.98139 2.31126 3.58265 3.69871 2.1952C5.08616 0.807753 7.48491 0.56546 10.4965 0.56546H13.5035C16.5151 0.56546 18.9138 0.807753 20.3013 2.1952C21.6888 3.58265 21.931 5.98139 21.931 8.99298V12ZM20 12V8.99298C20 6.07925 19.7828 4.10398 18.8872 3.2084C17.9916 2.31281 16.0163 2.09562 13.1026 2.09562H10.8974C7.98369 2.09562 6.00842 2.31281 5.11284 3.2084C4.21725 4.10398 4 6.07925 4 8.99298V12C4 14.9137 4.21725 16.889 5.11284 17.7846C6.00842 18.6802 7.98369 18.8974 10.8974 18.8974H13.1026C16.0163 18.8974 17.9916 18.6802 18.8872 17.7846C19.7828 16.889 20 14.9137 20 12Z">
-              </path>
-            </svg></a>
-          <%-- Twitter/X link --%>
-          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"
-              fill="currentColor">
-              <path
-                d="M10.4883 14.651L15.2594 21H22.25L14.2906 10.3699L21.472 2H19.9221L13.4886 9.48512L8.7406 2H1.75L9.70938 12.6301L2.52805 21H4.07788L10.4883 14.651ZM16.2275 19.5L5.51402 3.5H7.77253L18.486 19.5H16.2275Z">
-              </path>
-            </svg></a>
-        </div>
+          </c:otherwise>
+        </c:choose>
       </div>
-      <%-- Services links column --%>
-      <div class="footer_col">
-        <h4>Our Services</h4>
-        <ul class="footer_links">
-          <li><a href="${pageContext.request.contextPath}/">Home</a></li>
-          <li><a href="${pageContext.request.contextPath}/about">About</a></li>
-          <li><a href="${pageContext.request.contextPath}/rentalDeals">Rental Deals</a></li>
-          <li><a href="${pageContext.request.contextPath}/contact">Contact</a></li>
-        </ul>
-      </div>
-      <%-- Vehicle models links column --%>
-      <div class="footer_col">
-        <h4>Vehicle Models</h4>
-        <ul class="footer_links">
-          <li><a href="#">Toyota Corolla</a></li>
-          <li><a href="#">Toyota Noah</a></li>
-          <li><a href="#">Mitsubishi Pajero</a></li>
-          <li><a href="#">Suzuki Swift</a></li>
-        </ul>
-      </div>
-      <%-- Contact information column --%>
-      <div class="footer_col">
-        <h4>Contact</h4>
-        <ul class="footer_links">
-          <%-- Phone contact --%>
-          <li>
-            <a href="tel:+9779818162494"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em"
-                height="1em" fill="currentColor">
-                <path
-                  d="M21 16.4217V19.9566C21 20.4796 20.6083 20.9161 20.0886 20.9538C19.742 20.9788 19.3879 20.9913 19.0259 20.9913C9.62002 20.9913 2 13.3713 2 3.96541C2 3.60341 2.01254 3.24928 2.03756 2.90263C2.07525 2.38299 2.5117 1.99121 3.03471 1.99121H6.56956C7.05436 1.99121 7.46824 2.34149 7.55172 2.82023C7.65342 3.40428 7.82276 3.97176 8.05527 4.51268C8.25704 4.98205 8.16335 5.52928 7.78841 5.90422L6.37762 7.31501C7.88295 10.3479 10.6433 13.1083 13.6762 14.6136L15.087 13.2028C15.462 12.8279 16.0092 12.7342 16.4785 12.9359C17.0195 13.1684 17.5869 13.3378 18.171 13.4395C18.6497 13.523 19 13.9369 19 14.4217V16.4217H21Z">
-                </path>
-              </svg> +977 9818162494</a>
-          </li>
-          <%-- Address contact --%>
-          <li>
-            <a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em"
-                fill="currentColor">
-                <path
-                  d="M18.364 17.364L12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364ZM12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13Z">
-                </path>
-              </svg> Kathmandu, Nepal</a>
-          </li>
-          <%-- Email contact --%>
-          <li>
-            <a href="mailto:support@rentall.com"> <svg width="22" height="22" fill="none" stroke="currentColor"
-                stroke-width="2" viewBox="0 0 24 24">
-                <path d="M4 4h16v16H4z" />
-                <path d="M22 6l-10 7L2 6" />
-              </svg> support@rentall.com</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </footer>
-  </div>
+    </section>
+  </section>
+
+  <%-- Footer include --%>
+  <jsp:include page="/WEB-INF/Pages/Includes/Footer.jsp" />
 </body>
 
 </html>
-

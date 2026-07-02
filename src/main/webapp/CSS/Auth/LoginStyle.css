@@ -1,0 +1,237 @@
+/* Root Variables */
+:root {
+  --primary: #2563eb;
+  --secondary: #1e293b;
+  --accent: #22c55e;
+  --bg: #f8fafc;
+  --card: rgba(100% 100% 100% 0.40);
+  --text: #0a0d13;
+  --muted: #1c2025;
+  --border: #e2e8f0;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body */
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Container */
+.main {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  padding: 36px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Form Header */
+.form-head {
+  margin-bottom: 24px;
+}
+
+/* Form Header Title */
+.form-head h1 {
+  font-size: 26px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* Form Header Description */
+.form-head p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Alert Box */
+.alert {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Alert Box Error */
+.alert-error {
+  background: #fceceb;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+}
+
+/* Social Buttons Row */
+.social-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Social Button */
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.2s ease;
+}
+
+/* Social Button Hover */
+.social-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* Or Divider */
+.or-divider {
+  text-align: center;
+  font-size: 12px;
+  margin: 20px 0;
+  color: var(--muted);
+}
+
+/* Input Field Group */
+.field {
+  margin-bottom: 16px;
+}
+
+/* Input Field Label */
+.field label {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Input Field Inner Container */
+.field-inner {
+  position: relative;
+}
+
+/* Input Field */
+.field input {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 0 12px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+/* Input Field Focus */
+.field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+/* Eye Icon Button */
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Meta Row */
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+/* Meta Row Link */
+.meta-row a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Meta Row Link Hover */
+.meta-row a:hover {
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Submit Button Hover */
+.submit-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Form Footer */
+.form-foot {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+/* Form Footer Link */
+.form-foot a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Form Footer Link Hover */
+.form-foot a:hover {
+  text-decoration: underline;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--secondary);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+/* Toast Notification Show State */
+.toast.show {
+  opacity: 1;
+}

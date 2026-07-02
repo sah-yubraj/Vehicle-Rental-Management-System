@@ -1,0 +1,433 @@
+:root {
+  /* Primary Colors */
+  --primary: #0f1011;
+  --primary-hover: #273f4b;
+  --accent: #ef4444;
+
+  /* Background Colors */
+  --bg-light: #f4f7f9;
+  --white: #ffffff;
+
+  /* Text Colors */
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+
+  /* UI Variables */
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --sidebar-width: 260px;
+  --border: #e2e8f0;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--primary);
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 1000;
+}
+
+/* Sidebar Title */
+.sidebar h2 {
+  font-size: 1.6rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Sidebar Navigation */
+.sidebar nav {
+  flex: 1;
+}
+
+/* Sidebar List */
+.sidebar ul {
+  list-style: none;
+}
+
+/* Sidebar Links */
+.sidebar a {
+  text-decoration: none;
+  color: #ffffff;
+  padding: 14px 18px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+/* Sidebar Hover */
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+/* Active Sidebar Link */
+.sidebar a.active {
+  background: var(--primary-hover);
+}
+
+/* Logout Button */
+.logout {
+  background: var(--accent) !important;
+  justify-content: center;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+/* Main Content */
+main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Page Container */
+.page-container {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* Page Header Title */
+.page-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Back Button */
+.btn-back {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: 0.2s;
+}
+
+/* Back Button Hover */
+.btn-back:hover {
+  background: #f8fafc;
+  color: var(--primary);
+}
+
+/* Content Box */
+.content-box {
+  background: var(--white);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* Profile Top Section */
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--bg-light);
+}
+
+/* Avatar Circle */
+.avatar-circle {
+  width: 85px;
+  height: 85px;
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border: 2px solid #e0e7ff;
+}
+
+/* User Info */
+.user-info-main {
+  flex: 1;
+}
+
+/* User Name */
+.user-info-main h1 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+/* User Description */
+.user-info-main p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Username Badge */
+.username-badge {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Delete Button Hover */
+.delete-btn:hover {
+  background: #be123c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Detail Grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Detail Card */
+.detail-card {
+  background: var(--bg-light);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  transition: 0.2s;
+}
+
+/* Detail Card Hover */
+.detail-card:hover {
+  background: white;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+/* Detail Label */
+.label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* Detail Value */
+.value {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+
+  /* Single Column Grid */
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Profile Top Mobile */
+  .profile-top {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Hide Sidebar */
+  .sidebar {
+    display: none;
+  }
+
+  /* Main Content Mobile */
+  main {
+    margin-left: 0;
+  }
+}
+
+/* Delete Button */
+button.btn-delete {
+  background: #ef4444;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: 0.2s;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Delete Button Hover */
+button.btn-delete:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* Delete Modal Overlay */
+#deleteModal.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  z-index: 999999;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+  margin: 0;
+}
+
+#deleteModal:target {
+  display: flex;
+}
+
+/* Delete Modal Content */
+#deleteModal .modal-content {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: modalFadeIn 0.2s ease-out;
+  overflow: hidden;
+  position: relative;
+  margin: auto;
+}
+
+/* Modal Fade Animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Header */
+#deleteModal .modal-header {
+  padding: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Modal Header Title */
+#deleteModal .modal-header h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Modal Body */
+#deleteModal .modal-body {
+  padding: 20px;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Modal Footer */
+#deleteModal .modal-footer {
+  padding: 15px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Cancel Button */
+.btn-cancel {
+  background: white;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: inherit;
+}
+
+/* Cancel Button Hover */
+.btn-cancel:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Delete Confirm Button */
+.btn-delete-confirm {
+  background: #ef4444;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-block;
+  transition: 0.2s;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Delete Confirm Button Hover */
+.btn-delete-confirm:hover {
+  background: #dc2626;
+}

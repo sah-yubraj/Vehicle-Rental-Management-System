@@ -17,7 +17,7 @@ body {
   scroll-behavior: smooth;
 }
 
-/* Section Container - Content Width Only */
+/* Section Container */
 .section_container {
   max-width: 1280px;
   margin: auto;
@@ -313,16 +313,9 @@ nav {
   align-items: center;
 }
 
-/* About Container - Full Width Background */
+/* About Container */
 .about_container {
-  width: 100%;
   background: #f8fafc;
-  padding: 4rem 2rem !important;
-}
-
-/* About Container Inner Content Wrapper */
-.about_container .section_container {
-  padding: 0 !important;
 }
 
 /* About Grid Layout */
@@ -331,9 +324,6 @@ nav {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
   margin-top: 2rem;
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* About Card */
@@ -388,9 +378,8 @@ nav {
 
 /* Deals Section */
 .deals {
-  padding: 4rem 2rem;
+  padding: 4rem 1rem;
   background: #f1f5f9;
-  width: 100%;
 }
 
 /* Deals Container */
@@ -580,28 +569,21 @@ nav {
   color: #94a3b8;
 }
 
-/* Choose Us Container - Full Width Background */
+/* Choose Us Container */
 .choose_container {
-  width: 100%;
-  background: #ffffff;
-  padding: 4rem 2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 3rem;
   align-items: center;
-}
-
-/* Choose Us Content Wrapper */
-.choose_container > * {
-  flex: 1;
-  min-width: 260px;
+  padding: 4rem 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 /* Choose Us Image Wrapper */
 .choose_image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex: 1;
+  min-width: 260px;
 }
 
 /* Choose Us Image */
@@ -615,7 +597,8 @@ nav {
 
 /* Choose Us Content Wrapper */
 .choose_content {
-  max-width: 600px;
+  flex: 1;
+  min-width: 280px;
 }
 
 /* Choose Us Text Overrides */
@@ -682,17 +665,16 @@ nav {
   color: #64748b;
 }
 
-/* Subscribe Container - Full Width Background */
+/* Subscribe Container */
 .subscribe_container {
   display: flex;
   flex-wrap: wrap;
   background: #eff6ff;
-  border-radius: 0;
-  margin: 4rem 0 0 0;
-  max-width: none;
+  border-radius: 2rem;
+  margin: 0 auto 4rem auto;
+  max-width: 1200px;
   overflow: hidden;
-  border: none;
-  width: 100%;
+  border: 1px solid #bfdbfe;
 }
 
 /* Subscribe Image Wrapper */
@@ -752,17 +734,10 @@ nav {
   border-color: #2563eb;
 }
 
-/* Client Container - Full Width Background */
+/* Client Container */
 .client_container {
-  width: 100%;
   background: #f8fafc;
-  padding: 4rem 2rem !important;
-}
-
-/* Client Container Wrapper for Content */
-.client_container > * {
-  max-width: 1280px;
-  margin: 0 auto;
+  padding: 2rem 0;
 }
 
 /* Client Grid */
@@ -771,9 +746,6 @@ nav {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* Client Card */
@@ -814,13 +786,6 @@ nav {
   color: #0f172a;
 }
 
-/* Client Location */
-.client_location {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  margin: 4px 0 0 0;
-}
-
 /* Client Rating */
 .client_rating {
   display: flex;
@@ -832,18 +797,6 @@ nav {
 .client_rating svg {
   width: 16px;
   height: 16px;
-}
-
-/* Rating Stars */
-.rating {
-  display: flex;
-  gap: 4px;
-  margin-top: 1rem;
-}
-
-.star {
-  width: 20px;
-  height: 20px;
 }
 
 /* Star Fill */
@@ -863,12 +816,11 @@ nav {
   line-height: 1.6;
 }
 
-/* Footer - Full Width */
+/* Footer */
 .footer {
   background: #0f172a;
   color: #cbd5e1;
-  margin-top: 0;
-  width: 100%;
+  margin-top: 4rem;
 }
 
 /* Footer Container */
@@ -983,109 +935,4 @@ nav {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-}
-
-/* Responsive Design - Tablets */
-@media (max-width: 768px) {
-  .section_header {
-    font-size: 1.8rem;
-  }
-
-  .header_content h1 {
-    font-size: 2rem;
-  }
-
-  .header_form form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .input_group {
-    min-width: auto;
-  }
-
-  .button_search {
-    align-self: stretch;
-    width: 100%;
-  }
-
-  .choose_container {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .deal_specs {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .deal_panel {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .deal_image {
-    flex: 0 0 100%;
-    height: 300px;
-  }
-}
-
-/* Responsive Design - Mobile */
-@media (max-width: 640px) {
-  nav {
-    padding: 1rem 1rem;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .nav_links {
-    gap: 1rem;
-    width: 100%;
-    flex-direction: column;
-  }
-
-  .nav_actions {
-    width: 100%;
-  }
-
-  .nav_buttons {
-    width: 100%;
-    gap: 0.5rem;
-  }
-
-  .nav_buttons .button {
-    flex: 1;
-    justify-content: center;
-  }
-
-  .header_container {
-    flex-direction: column;
-    padding: 1.5rem 1rem 2rem;
-  }
-
-  .header_content h1 {
-    font-size: 1.8rem;
-  }
-
-  .section_container {
-    padding: 2rem 1rem;
-  }
-
-  .section_header {
-    font-size: 1.5rem;
-  }
-
-  .about_grid,
-  .client_grid {
-    grid-template-columns: 1fr;
-  }
-
-  .deal_specs {
-    grid-template-columns: 1fr;
-  }
-
-  .footer_container {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem 1rem;
-  }
 }
